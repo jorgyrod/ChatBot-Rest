@@ -26,6 +26,31 @@ export class AiService {
     history.push({ role: 'user', content: userMessage });
 
     //Llamar a Claude con el historial completo
+
+    //Version Streaming
+
+    /*const stream = this.client.messages.stream({
+      model: 'claude-sonnet-4-5',
+      max_tokens: 1000,
+      messages: [{ role: 'user', content: 'Explica RAG en detalle' }],
+    });
+
+    //Imprimir cada chunk a medida que llega
+    for await (const chunk of stream) {
+      if (
+        chunk.type === 'content_block_delta' &&
+        chunk.delta.type === 'text_delta'
+      ) {
+        process.stdout.write(chunk.delta.text);
+      }
+    }
+
+    const finalMessage = await stream.finalMessage();
+
+    console.log('\nMensaje final completo:', finalMessage);
+    console.log('\nTokens:', finalMessage.usage);*/
+
+    //Version message-based
     const response = await this.client.messages.create({
       model: 'claude-sonnet-4-5',
       max_tokens: 1000,
